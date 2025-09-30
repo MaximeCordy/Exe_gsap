@@ -1,4 +1,6 @@
 import { gsap } from "gsap";
+const tl = gsap.timeline();
+const tl2 = gsap.timeline();
 
 const animations = () => {
   /* ----------------------------------------------
@@ -13,6 +15,10 @@ const animations = () => {
     Déplacer l'item 1 de 100px vers la gauche
     durant 3 secondes
    ----------------------- */
+  gsap.to("#js-exercise-1", {
+    x: -100,
+    duration: 3,
+  });
   /* -----------------------
     Exercice 2
    -----------------------
@@ -20,6 +26,10 @@ const animations = () => {
     durant 2 secondes
     après un délai de 2 secondes
    ----------------------- */
+  gsap.to("#js-exercise-2", {
+    rotate: 45,
+    duration: 2,
+  });
   /* -----------------------
     Exercice 3
    -----------------------
@@ -28,6 +38,11 @@ const animations = () => {
     durant 2 secondes
     après un délai de 1 secondes
    ----------------------- */
+  gsap.to("#js-exercise-3", {
+    scale: 0.75,
+    opacity: 0.5,
+    duration: 2,
+  });
   /* -----------------------
     Exercice 4
    -----------------------
@@ -36,6 +51,15 @@ const animations = () => {
     durant 2 secondes
     après un délai de 1 secondes
    ----------------------- */
+  gsap.from(
+    "#js-exercise-4",
+    {
+      scale: 0.75,
+      opacity: 0.5,
+      duration: 2,
+    },
+    "=1"
+  );
   /* -----------------------
     Exercice 5 (timeline)
    -----------------------
@@ -46,6 +70,27 @@ const animations = () => {
     PUIS déplacer l'item 5 de 100px vers le haut
     durant 2 secondes après un délai de 1 seconde
    ----------------------- */
+
+  tl.to("#js-exercise-5", {
+    x: -100,
+    duration: 3,
+  });
+  tl.to(
+    "#js-exercise-5 ",
+    {
+      rotate: 45,
+      duration: 2,
+    },
+    "=1"
+  );
+  tl.to(
+    "#js-exercise-5 ",
+    {
+      y: -100,
+      duration: 2,
+    },
+    "=1"
+  );
   /* -----------------------
     Exercice 6 (timeline)
    -----------------------
@@ -54,6 +99,18 @@ const animations = () => {
     ET SIMULTANEMENT changer l'item 6 d'échelle (75%)
     durant 5 secondes
    ----------------------- */
+  tl2.to("#js-exercise-6", {
+    y: 100,
+    duration: 3,
+  });
+  tl2.to(
+    "#js-exercise-6 ",
+    {
+      scale: 0.75,
+      duration: 5,
+    },
+    "-=3"
+  );
   /* -----------------------
     Exercice 7 (repeat + yoyo)
    -----------------------
@@ -62,12 +119,28 @@ const animations = () => {
     avec un easing elastic.out
     et répéter ce mouvement à l'infini
    ----------------------- */
+  gsap.to("#js-exercise-7", {
+    rotate: 135,
+    duration: 2,
+    ease: "elastic.out",
+    repeat: -1,
+  });
+
   /* -----------------------
     Exercice 8
    -----------------------
     Réaliser une animation libre
     lorsque le bouton est cliqué
    ----------------------- */
+  const btn = document.querySelector("button");
+  btn.addEventListener("click", function () {
+    gsap.to("#js-exercise-7", {
+      rotate: 135,
+      duration: 2,
+      ease: "elastic.out",
+      repeat: -1,
+    });
+  });
 };
 
 export default animations;
