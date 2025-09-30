@@ -133,14 +133,16 @@ const animations = () => {
     lorsque le bouton est cliqué
    ----------------------- */
   const btn = document.querySelector("button");
-  btn.addEventListener("click", function () {
-    gsap.to("#js-exercise-8", {
-      rotate: 1080,
-      duration: 2,
-      ease: "elastic.out",
-      repeat: -1,
+  if (btn) {
+    btn.addEventListener("click", function () {
+      gsap.to("#js-exercise-8", {
+        rotate: 1080,
+        duration: 2,
+        ease: "elastic.out",
+        repeat: -1,
+      });
     });
-  });
+  }
 };
 
 export default animations;
