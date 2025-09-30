@@ -134,8 +134,8 @@ const animations = () => {
    ----------------------- */
   const btn = document.querySelector("button");
   btn.addEventListener("click", function () {
-    gsap.to("#js-exercise-7", {
-      rotate: 135,
+    gsap.to("#js-exercise-8", {
+      rotate: 1080,
       duration: 2,
       ease: "elastic.out",
       repeat: -1,
